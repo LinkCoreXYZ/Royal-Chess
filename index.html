@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" data-theme="royal" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1a1330">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Royal Chess">
+<meta name="description" content="Royal Chess: play chess against the computer, a friend, or learn from scratch with interactive lessons.">
+<title>Royal Chess</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Piece artwork (original drawings) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".0"/>
+    </linearGradient>
+  </defs>
+  <!-- 1 pawn -->
+  <symbol id="pc-1" viewBox="0 0 45 45">
+    <g fill="var(--pf)" stroke="var(--ps)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="22.5" cy="12.5" r="5.8"/>
+      <path d="M17.6 20.2h9.8l-.2 2.2c3.2 2.1 5.2 5.6 5.4 11.6H12.4c.2-6 2.2-9.500 5.400-11.600z"/>
+      <rect x="11" y="34" width="23" height="4.6" rx="2.3"/>
+    </g>
+    <path d="M23.800 20.200h3.600l-.2 2.200c3.200 2.100 5.200 5.600 5.400 11.600h-8.800z" fill="var(--pd)"/>
+    <circle cx="20.600" cy="10.800" r="1.700" fill="var(--ph)"/>
+  </symbol>
+  <!-- 2 knight -->
+  <symbol id="pc-2" viewBox="0 0 45 45">
+    <g fill="var(--pf)" stroke="var(--ps)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M13 34.500c.2-7.500 2.800-13.200 8.300-17.200-2-.8-3.600-2.800-3.600-5.300l-2.600 2.600-3.400-.4c1.400-3.500 4.200-6.200 8.600-8l2.200-2.600 1.400 2.400c8.200.8 13.500 7.200 13.500 17.500V34.500z"/>
+      <rect x="10.500" y="34" width="24" height="4.600" rx="2.300"/>
+    </g>
+    <path d="M26 9.600c6.800.6 11.800 6.600 11.600 17.200v7.700H27c1.600-9.500-.6-16.500-1-24.900z" fill="var(--pd)"/>
+    <circle cx="22.200" cy="12.700" r="1.500" fill="var(--ps)"/>
+    <path d="M14.800 15.400l2.800.3" stroke="var(--ps)" stroke-width="1.500" stroke-linecap="round" fill="none"/>
+    <path d="M20 21.200c-2.500 1.800-4 4.800-4.400 8.300" stroke="var(--ps)" stroke-width="1.300" stroke-linecap="round" fill="none" opacity=".55"/>
+  </symbol>
+  <!-- 3 bishop -->
+  <symbol id="pc-3" viewBox="0 0 45 45">
+    <g fill="var(--pf)" stroke="var(--ps)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="22.500" cy="6.800" r="2.600"/>
+      <path d="M22.500 9.500c5.600 4.500 8.200 9.300 6 14-.9 1.800-2.300 2.900-2.300 4.700H18.800c0-1.800-1.400-2.900-2.300-4.700-2.200-4.700.4-9.500 6-14z"/>
+      <path d="M17.200 28.800h10.600l.8 5.200H16.400z"/>
+      <rect x="11" y="34" width="23" height="4.600" rx="2.300"/>
+    </g>
+    <path d="M22.500 9.500c5.600 4.500 8.200 9.300 6 14-.9 1.800-2.300 2.900-2.300 4.700h-3.700z" fill="var(--pd)"/>
+    <path d="M19.400 16.300h6.200M22.500 13.200v6.200" stroke="var(--ps)" stroke-width="1.700" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <!-- 4 rook -->
+  <symbol id="pc-4" viewBox="0 0 45 45">
+    <g fill="var(--pf)" stroke="var(--ps)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M12 8.500h5v3.200h3.400V8.500h4.200v3.200H28V8.500h5v9.800H12z"/>
+      <path d="M14.200 18.300h16.600l1.400 15.700H12.800z"/>
+      <rect x="10.500" y="34" width="24" height="4.600" rx="2.300"/>
+    </g>
+    <path d="M23.500 18.300h7.300l1.400 15.700h-8.700z" fill="var(--pd)"/>
+    <path d="M12 18.300h21" stroke="var(--ps)" stroke-width="1.500"/>
+  </symbol>
+  <!-- 5 queen -->
+  <symbol id="pc-5" viewBox="0 0 45 45">
+    <g fill="var(--pf)" stroke="var(--ps)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M13.200 33.500L9.800 13.400l5.200 8.800 1.800-11.200 3.600 10.200 1.100-12.200 1.100 12.200 3.600-10.200 1.800 11.200 5.200-8.800-3.400 20.100z"/>
+      <circle cx="9.500" cy="12.200" r="2.100"/>
+      <circle cx="16.800" cy="9.600" r="2.100"/>
+      <circle cx="22.500" cy="8" r="2.100"/>
+      <circle cx="28.200" cy="9.600" r="2.100"/>
+      <circle cx="35.500" cy="12.200" r="2.100"/>
+      <rect x="10.500" y="33.500" width="24" height="5" rx="2.500"/>
+    </g>
+    <path d="M23.600 20.500l3.600-10.200 1.800 11.200 5.200-8.800-3.400 20.100h-7.200z" fill="var(--pd)"/>
+  </symbol>
+  <!-- 6 king -->
+  <symbol id="pc-6" viewBox="0 0 45 45">
+    <g fill="var(--pf)" stroke="var(--ps)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M21.200 3.500h2.600v2.600h2.800v2.600h-2.800v2.600h-2.600V8.700h-2.800V6.100h2.800z"/>
+      <path d="M22.500 12.800c-7.800 0-11.800 5.400-10 11.600.6 2 .9 4.200.7 9.100h18.600c-.2-4.900.1-7.100.7-9.100 1.800-6.200-2.200-11.600-10-11.600z"/>
+      <rect x="10.500" y="33.500" width="24" height="5" rx="2.500"/>
+    </g>
+    <path d="M22.500 12.800c7.800 0 11.800 5.400 10 11.600-.6 2-.9 4.200-.7 9.100h-9.300z" fill="var(--pd)"/>
+    <path d="M13.200 25.500h18.600" stroke="var(--ps)" stroke-width="1.500" stroke-linecap="round"/>
+    <circle cx="19.400" cy="18.300" r="1.600" fill="var(--ph)"/>
+  </symbol>
+</svg>
+
+<div id="app">
+
+  <!-- ============ SPLASH ============ -->
+  <section class="screen active" id="screen-splash">
+    <div class="splash-inner">
+      <div class="splash-logo"><svg viewBox="0 0 45 45"><use href="#pc-6"/></svg></div>
+      <h1 class="title">Royal Chess</h1>
+      <p class="tagline">Learn it. Play it. Master it.</p>
+      <div class="loader"><span></span></div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="screen" id="screen-menu">
+    <div class="menu-wrap">
+      <header class="hero">
+        <div class="hero-board" aria-hidden="true">
+          <div class="hero-pc w"><svg viewBox="0 0 45 45"><use href="#pc-2"/></svg></div>
+          <div class="hero-pc w big"><svg viewBox="0 0 45 45"><use href="#pc-6"/></svg></div>
+          <div class="hero-pc b"><svg viewBox="0 0 45 45"><use href="#pc-5"/></svg></div>
+        </div>
+        <h1 class="title">Royal Chess</h1>
+        <p class="tagline">Learn it. Play it. Master it.</p>
+      </header>
+      <nav class="menu-list">
+        <button class="menu-btn resume" id="btn-continue" hidden><span class="mi"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="ml">Continue<small id="continue-info"></small></span></button>
+        <button class="menu-btn primary" data-go="setup"><span class="mi"><svg viewBox="0 0 45 45"><use href="#pc-5"/></svg></span><span class="ml">Play<small>vs computer or a friend</small></span></button>
+        <button class="menu-btn learn" data-go="learn"><span class="mi"><svg viewBox="0 0 45 45"><use href="#pc-2"/></svg></span><span class="ml">Learn Chess<small>interactive lessons for beginners</small></span></button>
+        <div class="menu-grid">
+          <button class="menu-btn sm" data-go="howto">How to Play</button>
+          <button class="menu-btn sm" data-go="stats">Statistics</button>
+          <button class="menu-btn sm" data-go="settings">Settings</button>
+          <button class="menu-btn sm" data-go="about">About</button>
+        </div>
+        <button class="menu-btn install" id="btn-install" hidden><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ml">Install app<small>play offline, full screen</small></span></button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ============ NEW GAME SETUP ============ -->
+  <section class="screen" id="screen-setup">
+    <header class="topbar"><button class="icon-btn back" data-back aria-label="Back"><svg viewBox="0 0 24 24" class="ic"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>New Game</h2><span class="sp"></span></header>
+    <div class="scroll">
+      <div class="panel">
+        <h3>Mode</h3>
+        <div class="seg" id="seg-mode">
+          <button data-v="ai">vs Computer</button>
+          <button data-v="pvp">Two Players</button>
+        </div>
+      </div>
+      <div class="panel only-ai">
+        <h3>You play as</h3>
+        <div class="seg" id="seg-color">
+          <button data-v="white"><span class="dot w"></span>White</button>
+          <button data-v="random">Random</button>
+          <button data-v="black"><span class="dot b"></span>Black</button>
+        </div>
+      </div>
+      <div class="panel only-ai">
+        <h3>Difficulty</h3>
+        <div class="cards" id="seg-level">
+          <button data-v="easy"><b>Easy</b><small>Relaxed, makes mistakes</small></button>
+          <button data-v="medium"><b>Medium</b><small>A fair challenge</small></button>
+          <button data-v="hard"><b>Hard</b><small>Thinks deeply</small></button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Clock <small>per player</small></h3>
+        <div class="seg wrap" id="seg-clock">
+          <button data-v="0">Off</button><button data-v="3">3 min</button><button data-v="5">5 min</button><button data-v="10">10 min</button><button data-v="15">15 min</button>
+        </div>
+      </div>
+      <div class="panel">
+        <label class="row only-ai"><span>Hints &amp; undo<small>Ask for help while you play</small></span><input type="checkbox" class="switch" id="opt-hints"></label>
+        <label class="row only-pvp"><span>Turn board each move<small>Handy when sharing one phone</small></span><input type="checkbox" class="switch" id="opt-flip"></label>
+      </div>
+      <button class="cta" id="btn-start">Start Game</button>
+    </div>
+  </section>
+
+  <!-- ============ LEARN (lesson list) ============ -->
+  <section class="screen" id="screen-learn">
+    <header class="topbar"><button class="icon-btn back" data-back aria-label="Back"><svg viewBox="0 0 24 24" class="ic"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Learn Chess</h2><span class="sp"></span></header>
+    <div class="scroll">
+      <div class="learn-hero">
+        <div class="coach-av"><svg viewBox="0 0 45 45"><use href="#pc-2"/></svg></div>
+        <div><b>Never played chess?</b><p>Follow the lessons in order. Each one is hands-on: you move the pieces yourself.</p></div>
+      </div>
+      <div class="progress-line"><span id="learn-bar"></span></div>
+      <p class="progress-text" id="learn-progress"></p>
+      <div id="lesson-list" class="lesson-list"></div>
+      <button class="cta alt" id="btn-coach-game"><span>Practice game with the Coach</span><small>Easy opponent • hints • blunder warnings</small></button>
+    </div>
+  </section>
+
+  <!-- ============ LESSON ============ -->
+  <section class="screen" id="screen-lesson">
+    <header class="topbar"><button class="icon-btn back" data-back aria-label="Back"><svg viewBox="0 0 24 24" class="ic"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="lesson-title">Lesson</h2><span class="step-count" id="lesson-count"></span></header>
+    <div class="lesson-body">
+      <div class="coach-card" id="coach-card">
+        <div class="coach-av"><svg viewBox="0 0 45 45"><use href="#pc-2"/></svg></div>
+        <div class="coach-text" id="lesson-text"></div>
+      </div>
+      <div class="board-wrap"><div id="lesson-board"></div></div>
+      <div class="dots" id="lesson-dots"></div>
+      <div class="lesson-actions">
+        <button class="btn ghost" id="lesson-hint">Hint</button>
+        <button class="btn ghost" id="lesson-reset">Retry</button>
+        <button class="btn primary" id="lesson-next" disabled>Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section class="screen" id="screen-game">
+    <header class="topbar compact">
+      <button class="icon-btn" id="btn-pause" aria-label="Pause"><svg viewBox="0 0 24 24" class="ic"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+      <h2 id="game-title">Game</h2>
+      <button class="icon-btn" id="btn-flip" aria-label="Flip board"><svg viewBox="0 0 24 24" class="ic"><path d="M7 4v16m0 0l-3-3m3 3l3-3M17 20V4m0 0l-3 3m3-3l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </header>
+    <div class="game-layout">
+      <div class="game-main">
+        <div class="pbar top" id="bar-top">
+          <div class="av" id="av-top"></div>
+          <div class="pinfo"><b id="name-top"></b><span class="caps" id="caps-top"></span></div>
+          <span class="think" id="think" hidden><i></i><i></i><i></i></span>
+          <div class="clock" id="clock-top" hidden>--:--</div>
+        </div>
+        <div class="board-wrap"><div id="game-board"></div></div>
+        <div class="pbar bottom" id="bar-bottom">
+          <div class="av" id="av-bottom"></div>
+          <div class="pinfo"><b id="name-bottom"></b><span class="caps" id="caps-bottom"></span></div>
+          <div class="clock" id="clock-bottom" hidden>--:--</div>
+        </div>
+      </div>
+      <aside class="game-side">
+        <div class="coach-card compact" id="game-coach" hidden>
+          <div class="coach-av"><svg viewBox="0 0 45 45"><use href="#pc-2"/></svg></div>
+          <div class="coach-text" id="game-coach-text"></div>
+        </div>
+        <div class="status" id="game-status">&nbsp;</div>
+        <div class="moves" id="moves"></div>
+        <div class="game-actions">
+          <button class="act" id="btn-undo"><svg viewBox="0 0 24 24" class="ic"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 010 10h-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Undo</button>
+          <button class="act" id="btn-hint"><svg viewBox="0 0 24 24" class="ic"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0012 3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Hint</button>
+          <button class="act" id="btn-resign"><svg viewBox="0 0 24 24" class="ic"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Resign</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO PLAY ============ -->
+  <section class="screen" id="screen-howto">
+    <header class="topbar"><button class="icon-btn back" data-back aria-label="Back"><svg viewBox="0 0 24 24" class="ic"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>How to Play</h2><span class="sp"></span></header>
+    <div class="scroll"><div id="howto-body"></div></div>
+  </section>
+
+  <!-- ============ STATISTICS ============ -->
+  <section class="screen" id="screen-stats">
+    <header class="topbar"><button class="icon-btn back" data-back aria-label="Back"><svg viewBox="0 0 24 24" class="ic"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Statistics</h2><span class="sp"></span></header>
+    <div class="scroll"><div id="stats-body"></div></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="screen" id="screen-settings">
+    <header class="topbar"><button class="icon-btn back" data-back aria-label="Back"><svg viewBox="0 0 24 24" class="ic"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Settings</h2><span class="sp"></span></header>
+    <div class="scroll">
+      <div class="panel">
+        <h3>Appearance</h3>
+        <div class="seg" id="set-mode">
+          <button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="system">System</button>
+        </div>
+        <h4>Colour theme</h4>
+        <div class="themes" id="set-theme">
+          <button data-v="royal"><i style="--a:#9b6cff;--b:#e8d9ff"></i>Royal</button>
+          <button data-v="ocean"><i style="--a:#2f8fd8;--b:#d6ecfb"></i>Ocean</button>
+          <button data-v="forest"><i style="--a:#4f9a62;--b:#e9efd6"></i>Forest</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Sound</h3>
+        <label class="row"><span>Sound effects</span><input type="checkbox" class="switch" id="set-sfx"></label>
+        <label class="row slider"><span>Effects volume</span><input type="range" id="set-sfxVol" min="0" max="1" step="0.05"></label>
+        <label class="row"><span>Background music</span><input type="checkbox" class="switch" id="set-music"></label>
+        <label class="row slider"><span>Music volume</span><input type="range" id="set-musicVol" min="0" max="1" step="0.05"></label>
+        <label class="row"><span>Vibration</span><input type="checkbox" class="switch" id="set-vibrate"></label>
+      </div>
+      <div class="panel">
+        <h3>Board</h3>
+        <label class="row"><span>Show legal moves</span><input type="checkbox" class="switch" id="set-showMoves"></label>
+        <label class="row"><span>Highlight last move</span><input type="checkbox" class="switch" id="set-showLast"></label>
+        <label class="row"><span>Show coordinates</span><input type="checkbox" class="switch" id="set-coords"></label>
+        <label class="row"><span>Always promote to queen</span><input type="checkbox" class="switch" id="set-autoQueen"></label>
+        <label class="row"><span>Reduce motion</span><input type="checkbox" class="switch" id="set-reduceMotion"></label>
+      </div>
+      <div class="panel">
+        <h3>Data</h3>
+        <button class="btn ghost wide" id="btn-install2" hidden>Install app</button>
+        <button class="btn danger wide" id="btn-reset">Reset statistics &amp; progress</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="screen" id="screen-about">
+    <header class="topbar"><button class="icon-btn back" data-back aria-label="Back"><svg viewBox="0 0 24 24" class="ic"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>About</h2><span class="sp"></span></header>
+    <div class="scroll">
+      <div class="about">
+        <div class="splash-logo small"><svg viewBox="0 0 45 45"><use href="#pc-6"/></svg></div>
+        <h1 class="title">Royal Chess</h1>
+        <p class="ver">Version 1.0.0</p>
+        <div class="panel">
+          <h3>About the game</h3>
+          <p>Chess is a centuries-old board game for two players, played on 64 squares. It has no single inventor and nobody owns it, it belongs to everyone. Royal Chess is a <b>fan-made recreation</b> of the classic game with its own artwork, sounds and lessons. It follows the official rules, including castling, en passant, promotion, and draws by stalemate, repetition and the fifty-move rule.</p>
+        </div>
+        <div class="panel">
+          <h3>Developer</h3>
+          <p class="dev"><b>Tasmon Islam</b><br><a href="mailto:tasmon@outlook.com">tasmon@outlook.com</a></p>
+        </div>
+        <div class="panel">
+          <h3>Features</h3>
+          <ul class="ticks">
+            <li>Play the computer at three levels, or a friend on one device</li>
+            <li>Interactive lessons for complete beginners, plus a coach</li>
+            <li>Works offline, installs like an app</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="screen overlay" id="screen-result">
+    <div class="result-card">
+      <div class="result-emblem" id="res-emblem"></div>
+      <h2 id="res-title">Victory!</h2>
+      <p id="res-sub"></p>
+      <div class="res-stats"><div><b id="res-moves">0</b><span>Moves</span></div><div><b id="res-time">0:00</b><span>Time</span></div><div><b id="res-streak">0</b><span>Win streak</span></div></div>
+      <button class="cta" id="res-again">Play again</button>
+      <button class="btn ghost wide" id="res-view">View board</button>
+      <button class="btn ghost wide" id="res-menu">Main menu</button>
+    </div>
+  </section>
+
+</div>
+
+<div id="modal-root"></div>
+<div id="toast" role="status"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/tutor.js"></script>
+<script src="js/game.js"></script>
+<script src="js/board.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
